@@ -1,0 +1,146 @@
+<main class="form-container" role="main">
+  <header class="form-header">
+    <h1 class="form-title">{{ isEditMode() ? 'Edit Game' : 'Add New Game' }}</h1>
+    <p class="form-subtitle">
+      {{ isEditMode() ? 'Update game information' : 'Fill in the details to add a new game' }}
+    </p>
+  </header>
+
+  @if (loading()) {
+    <app-loading-spinner message="Loading..." [size]="50"> </app-loading-spinner>
+  } @else {
+    <form [formGroup]="gameForm" (ngSubmit)="onSubmit()" class="game-form" novalidate>
+      <!-- Game Name -->
+      <div class="form-group">
+        <label for="name" class="form-label required"> Game Name </label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          class="form-input"
+          [class.invalid]="isFieldInvalid('name')"
+          placeholder="Enter game name"
+          aria-required="true"
+          [attr.aria-invalid]="isFieldInvalid('name')"
+          [attr.aria-describedby]="isFieldInvalid('name') ? 'name-error' : null"
+        />
+
+        @if (isFieldInvalid('name')) {
+          <p id="name-error" class="error-message" role="alert">
+            @if (gameForm.get('name')?.errors?.['required']) {
+              Game name is required
+            } @else if (gameForm.get('name')?.errors?.['maxlength']) {
+              Game name cannot exceed 50 characters
+            }
+          </p>
+        }
+      </div>
+
+      <!-- Genre -->
+      <div class="form-group">
+        <label for="genreId" class="form-label required"> Genre </label>
+        <select
+          id="genreId"
+          formControlName="genreId"
+          class="form-input"
+          [class.invalid]="isFieldInvalid('genreId')"
+          aria-required="true"
+          [attr.aria-invalid]="isFieldInvalid('genreId')"
+          [attr.aria-describedby]="isFieldInvalid('genreId') ? 'genre-error' : null"
+        >
+          <option value="" disabled>Select a genre</option>
+          @for (genre of genres(); track genre.id) {
+            <option [value]="genre.id">{{ genre.name }}</option>
+          }
+        </select>
+
+        @if (isFieldInvalid('genreId')) {
+          <p id="genre-error" class="error-message" role="alert">Please select a genre</p>
+        }
+      </div>
+
+      <!-- Price -->
+      <div class="form-group">
+        <label for="price" class="form-label required"> Price ($) </label>
+        <input
+          id="price"
+          type="number"
+          formControlName="price"
+          class="form-input"
+          [class.invalid]="isFieldInvalid('price')"
+          placeholder="0.00"
+          step="0.01"
+          min="1"
+          max="1000"
+          aria-required="true"
+          [attr.aria-invalid]="isFieldInvalid('price')"
+          [attr.aria-describedby]="isFieldInvalid('price') ? 'price-error' : null"
+        />
+
+        @if (isFieldInvalid('price')) {
+          <p id="price-error" class="error-message" role="alert">
+            @if (gameForm.get('price')?.errors?.['required']) {
+              Price is required
+            } @else if (gameForm.get('price')?.errors?.['min']) {
+              Price must be at least $1.00
+            } @else if (gameForm.get('price')?.errors?.['max']) {
+              Price cannot exceed $1,000.00
+            }
+          </p>
+        }
+      </div>
+
+      <!-- Release Date -->
+      <div class="form-group">
+        <label for="releaseDate" class="form-label required"> Release Date </label>
+        <input
+          id="releaseDate"
+          type="date"
+          formControlName="releaseDate"
+          class="form-input"
+          [class.invalid]="isFieldInvalid('releaseDate')"
+          aria-required="true"
+          [attr.aria-invalid]="isFieldInvalid('releaseDate')"
+          [attr.aria-describedby]="isFieldInvalid('releaseDate') ? 'date-error' : null"
+        />
+
+        @if (isFieldInvalid('releaseDate')) {
+          <p id="date-error" class="error-message" role="alert">Release date is required</p>
+        }
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="onCancel()"
+          [disabled]="submitting()"
+          aria-label="Cancel and go back"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="gameForm.invalid || submitting()"
+          [attr.aria-label]="isEditMode() ? 'Save game changes' : 'Add new game'"
+        >
+          @if (submitting()) {
+            <span>Saving...</span>
+          } @else {
+            <span>{{ isEditMode() ? '💾 Save Changes' : '➕ Add Game' }}</span>
+          }
+        </button>
+      </div>
+
+      <!-- Error Display -->
+      @if (formError()) {
+        <div class="form-error" role="alert" aria-live="polite">
+          <strong>Error:</strong> {{ formError() }}
+        </div>
+      }
+    </form>
+  }
+</main>

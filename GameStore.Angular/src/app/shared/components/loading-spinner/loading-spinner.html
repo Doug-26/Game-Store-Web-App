@@ -1,0 +1,18 @@
+<div
+  class="spinner-container"
+  [class.overlay]="overlay()"
+  role="status"
+  aria-live="polite"
+  aria-label="Loading content"
+>
+  <div class="spinner" [style.width]="size() + 'px'" [style.height]="size() + 'px'">
+    <div class="spinner-circle"></div>
+  </div>
+
+  @if (message()) {
+    <p class="spinner-message">{{ message() }}</p>
+  }
+
+  <!-- Screen reader only text -->
+  <span class="sr-only">Loading, please wait...</span>
+</div>

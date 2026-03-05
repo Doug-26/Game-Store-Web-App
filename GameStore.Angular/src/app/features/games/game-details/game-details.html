@@ -1,0 +1,89 @@
+<main class="detail-container" role="main">
+  @if (loading()) {
+    <app-loading-spinner message="Loading game details..." [size]="50"> </app-loading-spinner>
+  } @else if (error()) {
+    <div class="error-message" role="alert" aria-live="polite">
+      <h2>⚠️ Unable to Load Game</h2>
+      <p>{{ error() }}</p>
+      <div class="action-buttons">
+        <button class="btn btn-secondary" (click)="goBack()" aria-label="Go back to games list">
+          ← Back to Games
+        </button>
+        <button
+          class="btn btn-primary"
+          (click)="loadGameDetail()"
+          aria-label="Retry loading game details"
+        >
+          Try Again
+        </button>
+      </div>
+    </div>
+  } @else if (game()) {
+    <article class="game-detail-card" aria-labelledby="game-title">
+      <header class="detail-header">
+        <h1 id="game-title" class="game-title">{{ game()!.name }}</h1>
+        <div class="action-buttons">
+          <button class="btn btn-back" (click)="goBack()" aria-label="Go back to games list">
+            ← Back
+          </button>
+          <a
+            [routerLink]="['/games', game()!.id, 'edit']"
+            class="btn btn-edit"
+            [attr.aria-label]="'Edit ' + game()!.name"
+          >
+            ✏️ Edit
+          </a>
+          <button
+            class="btn btn-delete"
+            (click)="deleteGame()"
+            [disabled]="deleting()"
+            [attr.aria-label]="'Delete ' + game()!.name"
+          >
+            @if (deleting()) {
+              <span>Deleting...</span>
+            } @else {
+              <span>🗑️ Delete</span>
+            }
+          </button>
+        </div>
+      </header>
+
+      <section class="detail-content">
+        <div class="info-grid">
+          <div class="info-item">
+            <h2 class="info-label">Genre</h2>
+            <p class="info-value" [attr.aria-label]="'Genre: ' + genreName()">
+              🏷️ {{ genreName() || 'Unknown' }}
+            </p>
+          </div>
+
+          <div class="info-item">
+            <h2 class="info-label">Price</h2>
+            <p class="info-value price" [attr.aria-label]="'Price: $' + game()!.price">
+              💰 ${{ game()!.price | number: '1.2-2' }}
+            </p>
+          </div>
+
+          <div class="info-item">
+            <h2 class="info-label">Release Date</h2>
+            <p class="info-value" [attr.aria-label]="'Released on ' + game()!.releaseDate">
+              📅 {{ game()!.releaseDate | date: 'fullDate' }}
+            </p>
+          </div>
+
+          <div class="info-item">
+            <h2 class="info-label">Game ID</h2>
+            <p class="info-value" [attr.aria-label]="'Game ID: ' + game()!.id">#{{ game()!.id }}</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="detail-footer">
+        <p class="footer-note">
+          Need to make changes?
+          <a [routerLink]="['/games', game()!.id, 'edit']">Edit this game</a>
+        </p>
+      </footer>
+    </article>
+  }
+</main>

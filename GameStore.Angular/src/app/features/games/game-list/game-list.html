@@ -1,0 +1,82 @@
+<main class="game-list-container" role="main">
+  <header class="page-header">
+    <h1 class="page-title">Game Collection</h1>
+    <p class="page-subtitle">Discover amazing games from our collection</p>
+    <a routerLink="/games/new" class="add-game-btn" aria-label="Add a new game to the collection">
+      <span aria-hidden="true">+</span> Add New Game
+    </a>
+  </header>
+
+  @if (loading()) {
+    <app-loading-spinner message="Loading games..." [size]="50"> </app-loading-spinner>
+  } @else if (error()) {
+    <div class="error-message" role="alert" aria-live="polite">
+      <h2>⚠️ Unable to Load Games</h2>
+      <p>{{ error() }}</p>
+      <button class="retry-btn" (click)="LoadGames()" aria-label="Retry loading games">
+        Try Again
+      </button>
+    </div>
+  } @else if (games().length === 0) {
+    <div class="empty-state" aria-live="polite">
+      <h2>🎮 No Games Available</h2>
+      <p>Be the first to add a game to our collection!</p>
+      <a routerLink="/games/new" class="add-game-btn" aria-label="Add the first game">
+        Add First Game
+      </a>
+    </div>
+  } @else {
+    <div class="games-grid" role="grid" aria-label="Games collection">
+      @for (game of games(); track game.id) {
+        <article
+          class="game-card"
+          role="gridcell"
+          [attr.aria-label]="'Game: ' + game.name + ', Price: $' + game.price"
+        >
+          <div class="game-info">
+            <h3 class="game-title">
+              <a
+                [routerLink]="['/games', game.id]"
+                [attr.aria-label]="'View details for ' + game.name"
+              >
+                {{ game.name }}
+              </a>
+            </h3>
+
+            <div class="game-meta">
+              <span class="game-genre" [attr.aria-label]="'Genre: ' + game.genre">
+                🏷️ {{ game.genre }}
+              </span>
+              <span class="game-price" [attr.aria-label]="'Price: $' + game.price">
+                💰 ${{ game.price | number: '1.2-2' }}
+              </span>
+            </div>
+
+            <div class="game-date">
+              <span [attr.aria-label]="'Released on ' + game.releaseDate">
+                📅 {{ game.releaseDate | date: 'mediumDate' }}
+              </span>
+            </div>
+          </div>
+
+          <div class="game-actions">
+            <a
+              [routerLink]="['/games', game.id]"
+              class="btn btn-primary"
+              [attr.aria-label]="'View details for ' + game.name"
+            >
+              View Details
+            </a>
+            <a
+              [routerLink]="['/games', game.id, 'edit']"
+              class="btn btn-secondary"
+              [attr.aria-label]="'Edit ' + game.name"
+            >
+              Edit
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</main>

@@ -1,0 +1,33 @@
+<header class="header" role="banner">
+  <nav class="nav" role="navigation" aria-label="Primary navigation">
+    <div class="nav-brand">
+      <a routerLink="/" class="brand-link" aria-label="GameStore Home"> 🎮 GameStore </a>
+    </div>
+
+    <ul class="nav-links" role="menubar">
+      <li role="none">
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="nav-link"
+          role="menuitem"
+          aria-label="Navigate to home page"
+        >
+          Home
+        </a>
+      </li>
+      <li role="none">
+        <a
+          routerLink="/games"
+          routerLinkActive="active"
+          class="nav-link"
+          role="menuitem"
+          aria-label="Browse all games"
+        >
+          Games
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
